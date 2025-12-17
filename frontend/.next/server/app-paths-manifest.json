@@ -1,0 +1,5 @@
+{
+  "/dashboard/page": "app/dashboard/page.js",
+  "/markets/[id]/page": "app/markets/[id]/page.js",
+  "/page": "app/page.js"
+}
