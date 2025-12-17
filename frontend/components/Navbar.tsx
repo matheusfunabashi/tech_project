@@ -19,6 +19,7 @@ export default function Navbar() {
           Iberia Predict
         </Link>
         <Link href="/dashboard">Markets</Link>
+        <Link href="/company">Company</Link>
         <Link href="/profile">Profile</Link>
         <Link href="/admin">Admin</Link>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.75rem" }}>

@@ -21,6 +21,12 @@ def init_db() -> None:
     cur = conn.cursor()
     cur.executescript(
         """
+        CREATE TABLE IF NOT EXISTS companies (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            api_key TEXT UNIQUE NOT NULL
+        );
+
         CREATE TABLE IF NOT EXISTS users (
             address TEXT PRIMARY KEY,
             balance REAL NOT NULL,
@@ -42,7 +48,8 @@ def init_db() -> None:
             env_score REAL,
             social_score REAL,
             governance_score REAL,
-            overall_esg_score REAL
+            overall_esg_score REAL,
+            company_id INTEGER REFERENCES companies(id)
         );
 
         CREATE TABLE IF NOT EXISTS positions (
@@ -76,8 +83,27 @@ def init_db() -> None:
         """
     )
     conn.commit()
+    seed_companies(conn)
     seed_markets(conn)
     conn.close()
+
+
+def seed_companies(conn: sqlite3.Connection) -> None:
+    cur = conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM companies")
+    count = cur.fetchone()[0]
+    if count > 0:
+        return
+    companies = [
+        {"name": "TechCorp", "api_key": "techcorp-key-123"},
+        {"name": "FinanceInc", "api_key": "financeinc-key-456"},
+    ]
+    for company in companies:
+        cur.execute(
+            "INSERT INTO companies (name, api_key) VALUES (?, ?)",
+            (company["name"], company["api_key"])
+        )
+    conn.commit()
 
 
 def seed_markets(conn: sqlite3.Connection) -> None:
@@ -322,6 +348,55 @@ def set_kyc(address: str, face_image: str, document_image: str, status: str) -> 
     cur.execute("UPDATE users SET kyc_status = ? WHERE address = ?", (status, address))
     conn.commit()
     conn.close()
+
+
+# Company functions
+def get_company_by_api_key(api_key: str) -> Optional[Dict[str, Any]]:
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM companies WHERE api_key = ?", (api_key,))
+    row = cur.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def create_company_market(company_id: int, payload: Dict[str, Any]) -> Dict[str, Any]:
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute(
+        """
+        INSERT INTO markets (question, description, category, close_time, company_id, liquidity)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (
+            payload["question"],
+            payload.get("description"),
+            payload.get("category"),
+            payload.get("close_time"),
+            company_id,
+            payload.get("liquidity", 12.0),
+        ),
+    )
+    market_id = cur.lastrowid
+    conn.commit()
+    conn.close()
+    return get_market(market_id)
+
+
+def list_company_markets(company_id: int) -> List[Dict[str, Any]]:
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM markets WHERE company_id = ?", (company_id,))
+    rows = cur.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_company_market(company_id: int, market_id: int) -> Optional[Dict[str, Any]]:
+    market = get_market(market_id)
+    if market and market.get("company_id") == company_id:
+        return market
+    return None
 
 
 def settle_positions(market_id: int, outcome: str) -> List[Tuple[str, float]]:

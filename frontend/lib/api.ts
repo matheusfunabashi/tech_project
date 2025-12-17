@@ -77,3 +77,35 @@ export async function getKycStatus(address: string) {
   return jsonFetch<{ status: string }>(`/api/kyc/status?address=${address}`);
 }
 
+// Company API functions
+export async function fetchCompanyMarkets(apiKey: string) {
+  return jsonFetch<{ markets: Market[] }>("/api/company/markets", {
+    headers: { "X-API-Key": apiKey },
+  });
+}
+
+export async function createCompanyMarket(apiKey: string, payload: {
+  question: string;
+  description?: string;
+  category?: string;
+  close_time?: string;
+}) {
+  return jsonFetch<{ market: Market }>("/api/company/markets", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchCompanyMarket(apiKey: string, marketId: string) {
+  return jsonFetch<{ market: Market }>(`/api/company/markets/${marketId}`, {
+    headers: { "X-API-Key": apiKey },
+  });
+}
+
+export async function fetchCompanyProbability(apiKey: string, marketId: number) {
+  return jsonFetch<{ yes_probability: number; no_probability: number }>(`/api/company/markets/${marketId}/probability`, {
+    headers: { "X-API-Key": apiKey },
+  });
+}
+
