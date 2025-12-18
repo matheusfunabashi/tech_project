@@ -16,7 +16,7 @@ export default function Navbar() {
     >
       <div className="container" style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
         <Link href="/" style={{ fontWeight: 700, color: "#4db6ff" }}>
-          Iberia Predict
+          Forseye
         </Link>
         <Link href="/dashboard">Markets</Link>
         <Link href="/company">Company</Link>
