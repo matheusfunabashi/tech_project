@@ -1,4 +1,4 @@
-# Iberia Predict – Teaching Prototype (Spain/EU sandbox framing)
+# Foreseye – Teaching Prototype (Spain/EU sandbox framing)
 
 Polymarket-style prediction market built for a university project. Everything runs locally with fake tokens, simulated KYC, and an internal pricing engine. Designed to discuss CNMV / EU fintech sandbox considerations — **not production or compliance-ready**.
 

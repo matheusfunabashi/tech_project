@@ -7,7 +7,7 @@ export default function Home() {
   const { connect, address } = useWallet();
   return (
     <section className="card" style={{ marginTop: "1.5rem" }}>
-      <h1>Iberia Predict</h1>
+      <h1>Foreseye</h1>
       <p style={{ color: "#9eb3c2", maxWidth: 720 }}>
         Teaching prototype for a Spain/EU sandbox-style, Polymarket-inspired prediction market.
         All balances, pricing, and KYC are simulated for classroom use—no real euros or crypto move.

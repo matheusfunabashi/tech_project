@@ -4,7 +4,7 @@ import { WalletProvider } from "../context/WalletContext";
 import Navbar from "../components/Navbar";
 
 export const metadata = {
-  title: "Iberia Predict | Teaching Prototype",
+  title: "Foreseye | Teaching Prototype",
   description: "Spain/EU-focused educational prediction market prototype",
 };
 

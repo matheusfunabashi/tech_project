@@ -1,5 +1,7 @@
 {
-  "/dashboard/page": "app/dashboard/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/page": "app/page.js",
+  "/profile/page": "app/profile/page.js",
   "/markets/[id]/page": "app/markets/[id]/page.js",
-  "/page": "app/page.js"
+  "/dashboard/page": "app/dashboard/page.js"
 }
